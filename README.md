@@ -8,7 +8,7 @@
 
 ## 🚀 Proje Hakkında ve Tasarım Felsefesi: "Anti-Gravite"
 - **Hafif ve Ağırlıksız:** Duman yere çökmez, yukarı yükselir. Para dumana gittiğinde kaybolurken; aynı kaynak suya, tarıma ve sağlığa dönüştüğünde hafifler ve toplumu yukarı taşır.
-- **Yüzey Dengesi:** Sayfa yüzeylerinin yaklaşık %80'i kırık beyaz (`#F6F8F2`) ve koyu mürekkep (`#14271D`); yeşil yalnızca vurgu öğelerinde (büyük sayılar, birincil buton, oran çubuğu) kullanılmıştır. Her sayfada en fazla bir koyu bölüm vardır.
+- **Yüzey Dengesi:** Açık yeşil zemin (`#EEF3EA`) üzerinde yuvarlak köşeli mozaik bloklar. Renkler: koyu yeşil, limon yeşili, filtre turuncusu ve su mavisi. Her sayfada birkaç koyu blok vardır. Karşılaştırma çubukları sigara biçimindedir.
 - **Duyarlı ve Erişilebilir:** 320 px mobil ekranlardan 1440 px+ masaüstü ekranlara kadar sıfır yatay taşma, WCAG AA renk kontrastı, `prefers-reduced-motion` tam desteği ve en az 44 px dokunma hedefleri.
 - **Objektif Dil:** Ahlak dersi, utandırma, "bu tesis yapılır" gibi spekülatif veya "bıraktın kazandın" gibi yönlendirici ifadeler içermez; saf oran ve ölçek kıyaslaması sunar.
 

@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react';
 import { ButtField } from './ButtField.tsx';
 import { calculateWaterPotential } from '../lib/calculations.ts';
 import {
@@ -46,17 +45,19 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
 
   return (
     <div className="fieldwork-page" id="biz-ne-yaptik-sayfasi">
-      <section className="fw-section fw-intro">
-        <div className="container fw-intro-grid">
-          <div>
-            <h1 className="fw-title">Bir günde {formatCount(PARK_BUTTS_COLLECTED)} izmarit topladık</h1>
-            <p className="fw-lead">
+      <section className="page-hero">
+        <div className="container mosaic">
+          <div className="tile tile-amber tile-lead span-5">
+            <h1 className="page-title">
+              Bir günde {formatCount(PARK_BUTTS_COLLECTED)} izmarit topladık
+            </h1>
+            <p className="page-lead">
               Dokuz Eylül Üniversitesi İİBF Gönüllülük Çalışmaları Dersi öğrencileri olarak 26 Kasım
               2026’da Buca Hasanağa Parkı’ndaydık. İzmaritleri tek tek topladık, saydık ve şişelere
               doldurduk.
             </p>
           </div>
-          <figure className="fw-photo fw-photo-main">
+          <figure className="photo photo-notched span-7">
             <img
               src="./assets/saha_atma_yazisi.jpg"
               width={1033}
@@ -68,21 +69,27 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
         </div>
       </section>
 
-      <section className="fw-dark" aria-labelledby="fw-dots-title">
-        <div className="container">
-          <h2 id="fw-dots-title" className="fw-heading">
+      <section className="band" aria-labelledby="fw-dots-title">
+        <div className="container panel panel-dark">
+          <h2 id="fw-dots-title" className="section-title">
             Her nokta bir izmarit
           </h2>
-          <p className="fw-text">
+          <p className="body-text">
             Aşağıda tam {formatCount(PARK_BUTTS_COLLECTED)} nokta var. Hepsi tek bir parktan, tek bir
             günde çıktı.
           </p>
           <ButtField count={PARK_BUTTS_COLLECTED} />
-          <p className="fw-water">
-            Bu kadar izmarit, yaklaşık {millionLitres} milyon litre suyu kirletebilir. Bu, yaklaşık{' '}
-            {Math.round(water.olympicPools)} olimpik yüzme havuzu demek.
-          </p>
-          <p className="fw-note">
+          <div className="figure-pair">
+            <div>
+              <strong className="tile-number tile-number-large">{millionLitres} milyon litre</strong>
+              <p>Bu kadar izmaritin kirletebileceği su miktarı, yaklaşık.</p>
+            </div>
+            <div>
+              <strong className="tile-number tile-number-large">{Math.round(water.olympicPools)} havuz</strong>
+              <p>Aynı su yaklaşık bu kadar olimpik yüzme havuzunu doldurur.</p>
+            </div>
+          </div>
+          <p className="fine-print">
             Ölçülmüş bir kirlilik değil, ölçek hesabıdır. Bir izmaritten çıkan nikotinin 1.000 litre
             suyu zararsız kabul edilen düzeyin üzerine çıkarabildiğini gösteren laboratuvar
             çalışmasına dayanır (Green ve ark., 2014). Havuz 50 × 25 × 2 m, yani 2,5 milyon litre
@@ -91,23 +98,23 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
         </div>
       </section>
 
-      <section className="fw-section" aria-labelledby="fw-campus-title">
-        <div className="container fw-campus-grid">
-          <div>
-            <h2 id="fw-campus-title" className="fw-heading">
+      <section className="band" aria-labelledby="fw-campus-title">
+        <div className="container mosaic">
+          <div className="tile tile-sky span-5">
+            <h2 id="fw-campus-title" className="section-title">
               Geçen yıl kampüsten {formatCount(CAMPUS_BUTTS_COLLECTED)} izmarit çıktı
             </h2>
-            <p className="fw-text">
+            <p className="body-text">
               11 Kasım 2025’te dersi alan arkadaşlarımız aynı çalışmayı İİBF Kampüsü’nde yaptı. Zeytin
               ağaçlarının altından, derslik önlerinden ve oturma alanlarından topladılar.
             </p>
-            <p className="fw-text">
+            <p className="body-text">
               İki günde iki alandan toplam{' '}
               <strong>{formatCount(PARK_BUTTS_COLLECTED + CAMPUS_BUTTS_COLLECTED)}</strong> izmarit
               doğadan alındı.
             </p>
           </div>
-          <figure className="fw-photo">
+          <figure className="photo photo-tile span-4">
             <img
               src="./assets/kampus_zeytin_alti.jpg"
               width={610}
@@ -117,7 +124,7 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
             />
             <figcaption>Kampüste bir zeytin ağacının altı.</figcaption>
           </figure>
-          <figure className="fw-photo">
+          <figure className="photo photo-tile span-3">
             <img
               src="./assets/kampus_siseler.jpg"
               width={634}
@@ -130,12 +137,12 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
         </div>
       </section>
 
-      <section className="fw-section fw-survey" aria-labelledby="fw-survey-title">
-        <div className="container">
-          <h2 id="fw-survey-title" className="fw-heading">
+      <section className="band" aria-labelledby="fw-survey-title">
+        <div className="container panel">
+          <h2 id="fw-survey-title" className="section-title">
             {SURVEY.participants} kişiye sorduk: yarısı rahatsız ama karışmıyor
           </h2>
-          <p className="fw-text">
+          <p className="body-text">
             Sigara içen {SURVEY.smokers} katılımcının {SURVEY.smokersWhoLitter}’sı izmaritini yere
             attığını söyledi. Yere atılmasından rahatsız olanlar ise çoğunlukta: her on kişiden sekizi.
           </p>
@@ -194,7 +201,8 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
             </div>
           </div>
 
-          <p className="fw-note">
+
+          <p className="fine-print">
             Çevrimiçi anket, 1–10 Aralık 2026, gönüllü katılım. Bu yüzden sonuçlar parkı kullanan
             herkesi temsil etmeyebilir. “Neden” ve “ne yapılmalı” sorularında birden fazla seçenek
             işaretlenebildi. “Neden” sorusunun en sık beş yanıtı gösteriliyor.
@@ -202,9 +210,9 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
         </div>
       </section>
 
-      <section className="fw-section" aria-labelledby="fw-posters-title">
-        <div className="container">
-          <h2 id="fw-posters-title" className="fw-heading">
+      <section className="band" aria-labelledby="fw-posters-title">
+        <div className="container panel panel-dark">
+          <h2 id="fw-posters-title" className="section-title">
             Afiş hazırladık ve sergiledik
           </h2>
           <ul className="poster-row">
@@ -220,9 +228,9 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
         </div>
       </section>
 
-      <section className="fw-section fw-advice" aria-labelledby="fw-advice-title">
-        <div className="container fw-advice-grid">
-          <figure className="fw-photo">
+      <section className="band" aria-labelledby="fw-advice-title">
+        <div className="container advice-grid">
+          <figure className="photo photo-tile">
             <img
               src="./assets/saha_siseler.jpg"
               width={614}
@@ -232,7 +240,7 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
             />
           </figure>
           <div>
-            <h2 id="fw-advice-title" className="fw-heading">
+            <h2 id="fw-advice-title" className="section-title">
               Sahada gördüklerimizden önerilerimiz
             </h2>
             <ul className="advice-list">
@@ -243,9 +251,8 @@ export const FieldWorkPage: React.FC<FieldWorkPageProps> = ({ onGoToEnvironment 
                 </li>
               ))}
             </ul>
-            <button type="button" className="btn-secondary-action" onClick={onGoToEnvironment}>
-              <ArrowLeft size={18} aria-hidden="true" />
-              <span>İzmaritin çevredeki izini gör</span>
+            <button type="button" className="btn btn-dark" onClick={onGoToEnvironment}>
+              İzmaritin çevredeki izini gör
             </button>
           </div>
         </div>

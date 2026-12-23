@@ -12,8 +12,8 @@ export const PROJECTS_DATA: ProjectData[] = [
     costTL: 1_500_000_000,
     indicators: [
       { label: 'Kapsam', value: '72 Mahalle' },
-      { label: 'Günlük Kapasite', value: '100 Milyon Litre' },
-      { label: 'Açıklanan Maliyet', value: '~1,5 Milyar TL' },
+      { label: 'Günlük kapasite', value: '100 Milyon Litre' },
+      { label: 'Açıklanan maliyet', value: '~1,5 Milyar TL' },
     ],
     note: 'Bafra ve 19 Mayıs ilçelerindeki 72 mahalleye içme suyu sağlayan arıtma tesisi.',
     imageSrc: './assets/samsun_19mayis_real.jpg',
@@ -29,9 +29,9 @@ export const PROJECTS_DATA: ProjectData[] = [
     isFeatured: false,
     costTL: 1_500_000_000,
     indicators: [
-      { label: 'Arıtma Kapasitesi', value: '41.400 m³/gün' },
-      { label: 'İletim Hattı', value: '8 km' },
-      { label: 'Maliyet (Tüm Paket)', value: '~1,5 Milyar TL' },
+      { label: 'Arıtma kapasitesi', value: '41.400 m³/gün' },
+      { label: 'İletim hattı', value: '8 km' },
+      { label: 'Maliyet (tüm paket)', value: '~1,5 Milyar TL' },
     ],
     note: 'Önemli not: İçme suyu tesisi değil; deniz ekosistemini koruyan atık su arıtma ve deşarj altyapısıdır.',
     imageSrc: './assets/water_treatment_photo.jpg',
@@ -48,16 +48,16 @@ export const PROJECTS_DATA: ProjectData[] = [
     costTL: 49_446_300_000,
     indicators: [
       {
-        label: 'ELEKTRİK KARŞILIĞI',
+        label: 'Elektrik karşılığı',
         value: '≈2 milyon kişi',
         subLabel: 'Yıllık evsel tüketim karşılığı',
       },
       {
-        label: 'YILLIK ÜRETİM',
+        label: 'Yıllık üretim',
         value: '≈3 milyar kWh',
       },
       {
-        label: 'AÇIKLANAN YATIRIM',
+        label: 'Açıklanan yatırım',
         value: '≈1 milyar ABD doları',
         subLabel: 'Karşılaştırma kuru ile ≈49,45 milyar TL',
       },
@@ -78,9 +78,9 @@ export const PROJECTS_DATA: ProjectData[] = [
     isFeatured: false,
     costTL: 40_800_000_000,
     indicators: [
-      { label: 'Sağlık Tesisi', value: '109 Tesis' },
-      { label: 'Yatak Kapasitesi', value: '5.123 Yatak' },
-      { label: 'Açıklanan Yatırım', value: '40,8 Milyar TL' },
+      { label: 'Sağlık tesisi', value: '109 Tesis' },
+      { label: 'Yatak kapasitesi', value: '5.123 Yatak' },
+      { label: 'Açıklanan yatırım', value: '40,8 Milyar TL' },
     ],
     note: 'Sağlık Bakanlığı, depremden etkilenen illerde toplam 5.123 yataklı 109 sağlık tesisinin tamamlandığını açıkladı.',
     imageSrc: './assets/deprem_saglik_defne.jpg',

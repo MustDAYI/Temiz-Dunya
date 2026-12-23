@@ -4,12 +4,8 @@ import {
   parseTurkishNumber,
 } from '../lib/calculations.ts';
 import {
-  Calculator,
   ShieldCheck,
   HelpCircle,
-  Coins,
-  Trash2,
-  Droplet,
   Sparkles,
 } from 'lucide-react';
 
@@ -56,18 +52,14 @@ export const PersonalCalculator: React.FC = () => {
   ];
 
   return (
-    <section className="calculator-section" aria-labelledby="calc-title">
-      <div className="simulator-card">
+    <section className="calculator" aria-labelledby="calc-title">
+      <div className="simulator panel">
         <div className="simulator-header">
-          <div className="sim-badge">
-            <Calculator size={15} aria-hidden="true" />
-            <span>Kişisel Simülatör</span>
-          </div>
-          <h3 id="calc-title" className="simulator-title">
-            Sigara Tüketimi ve Fırsat Maliyeti Simülatörü
-          </h3>
-          <p className="simulator-sub">
-            Kendi tüketim düzeyinizi belirleyin; dumanla birlikte giden bütçenin, yıllık izmarit atığının ve su ayak izinin boyutunu keşfedin.
+          <h2 id="calc-title" className="section-title">
+            Sigaraya ne kadar gidiyor, hesapla
+          </h2>
+          <p className="section-sub">
+            Günde kaç sigara içildiğini seç. Harcanan parayı, yıllık izmariti ve tütün üretiminde kullanılan suyu gör.
           </p>
         </div>
 
@@ -94,7 +86,7 @@ export const PersonalCalculator: React.FC = () => {
                 Günde Kaç Adet Sigara?
               </label>
               <span className="sim-counter-pill num-tabular">
-                {cigarettesPerDay === 0 ? '0 Sigara' : `${cigarettesPerDay} Sigara (${(cigarettesPerDay / 20).toFixed(1)} Paket)`}
+                {cigarettesPerDay === 0 ? '0 Sigara' : `${cigarettesPerDay} Sigara (${(cigarettesPerDay / 20).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} Paket)`}
               </span>
             </div>
             <input
@@ -111,10 +103,10 @@ export const PersonalCalculator: React.FC = () => {
               aria-valuenow={cigarettesPerDay}
             />
             <div className="sim-slider-marks">
-              <span>0 (İçmiyorum)</span>
-              <span>20 (1 Paket)</span>
-              <span>40 (2 Paket)</span>
-              <span>60 (3 Paket)</span>
+              <span>0</span>
+              <span>1 paket</span>
+              <span>2 paket</span>
+              <span>3 paket</span>
             </div>
           </div>
 
@@ -164,7 +156,7 @@ export const PersonalCalculator: React.FC = () => {
           <div className="sim-results-grid">
             {cigarettesPerDay === 0 ? (
               <div className="sim-zero-banner">
-                <Sparkles size={22} color="var(--water)" aria-hidden="true" />
+                <Sparkles size={22} color="var(--accent)" aria-hidden="true" />
                 <div>
                   <strong>Bu kullanım düzeyinde sigara tüketiminiz bulunmuyor.</strong>
                   <p>Herhangi bir tütün harcamanız, doğaya izmarit atığınız veya üretim kaynaklı su tüketiminiz oluşmamaktadır.</p>
@@ -174,9 +166,6 @@ export const PersonalCalculator: React.FC = () => {
               <>
                 {/* Seçilen süredeki harcama */}
                 <div className="sim-stat-card">
-                  <div className="sim-stat-icon-wrap" style={{ background: '#E4F1E8', color: '#0D2D22' }}>
-                    <Coins size={20} aria-hidden="true" />
-                  </div>
                   <span className="sim-stat-title">{periodLabels[periodDays]} Harcama</span>
                   <span className="sim-stat-value num-tabular">
                     {new Intl.NumberFormat('tr-TR').format(Math.round(selectedCalc.totalSpent))} TL
@@ -188,9 +177,6 @@ export const PersonalCalculator: React.FC = () => {
 
                 {/* Karşılaştırma harcaması */}
                 <div className="sim-stat-card">
-                  <div className="sim-stat-icon-wrap" style={{ background: '#FEF7EE', color: '#AB7844' }}>
-                    <Coins size={20} aria-hidden="true" />
-                  </div>
                   <span className="sim-stat-title">{periodLabels[comparisonDays]} Harcama</span>
                   <span className="sim-stat-value num-tabular">
                     {new Intl.NumberFormat('tr-TR').format(Math.round(comparisonCalc.totalSpent))} TL
@@ -202,9 +188,6 @@ export const PersonalCalculator: React.FC = () => {
 
                 {/* Yıllık İzmarit */}
                 <div className="sim-stat-card">
-                  <div className="sim-stat-icon-wrap" style={{ background: '#FDF2F2', color: '#9B1C1C' }}>
-                    <Trash2 size={20} aria-hidden="true" />
-                  </div>
                   <span className="sim-stat-title">Yıllık İzmarit Atığı</span>
                   <span className="sim-stat-value num-tabular">
                     {new Intl.NumberFormat('tr-TR').format(annualButts)} Adet
@@ -216,9 +199,6 @@ export const PersonalCalculator: React.FC = () => {
 
                 {/* Tütün Su Ayak İzi */}
                 <div className="sim-stat-card">
-                  <div className="sim-stat-icon-wrap" style={{ background: '#EDF4F7', color: '#287D80' }}>
-                    <Droplet size={20} aria-hidden="true" />
-                  </div>
                   <span className="sim-stat-title">Gizli Su Ayak İzi</span>
                   <span className="sim-stat-value num-tabular">
                     {new Intl.NumberFormat('tr-TR').format(annualWaterLiters)} Litre
@@ -238,9 +218,9 @@ export const PersonalCalculator: React.FC = () => {
         )}
 
         <div className="calc-privacy-note">
-          <ShieldCheck size={16} color="var(--water)" aria-hidden="true" />
+          <ShieldCheck size={16} color="var(--accent)" aria-hidden="true" />
           <span>
-            Gizlilik Taahhüdü: Simülatöre girdiğiniz kullanım alışkanlıkları tamamen tarayıcınızda işlenir; hiçbir sunucuya iletilmez veya kaydedilmez.
+            Girdiğin bilgiler yalnızca tarayıcında işlenir, hiçbir yere gönderilmez veya kaydedilmez.
           </span>
         </div>
       </div>
