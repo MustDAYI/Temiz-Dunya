@@ -1,5 +1,5 @@
 /**
- * Dumana Giden Fırsatlar - Hesaplama Motoru (Pure Functions)
+ * İzmarit Kirliliği - Hesaplama Motoru (Pure Functions)
  * Tüm hesaplamalar arayüzden bağımsız, saf ve test edilebilir fonksiyonlar halindedir.
  */
 

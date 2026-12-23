@@ -19,9 +19,9 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             className="brand-title"
             onClick={() => onSelectTab('para')}
-            aria-label="Dumana Giden Fırsatlar, ana sayfa"
+            aria-label="İzmarit Kirliliği, ana sayfa"
           >
-            Dumana Giden Fırsatlar
+            İzmarit Kirliliği
           </button>
 
           <nav className="header-nav" aria-label="Ana Menü">
