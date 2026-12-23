@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { ENVIRONMENTAL_FACTS } from '../data/environmental.ts';
 import { FootballPitchGraphic } from './FootballPitchGraphic.tsx';
 import { calculateFootballPitchEquivalence } from '../lib/calculations.ts';
-import { ArrowLeft, ChevronDown, Sparkles, AlertCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Sparkles, AlertCircle } from 'lucide-react';
 
 interface EnvironmentalPageProps {
   onBackToMoney: () => void;
+  onGoToFieldWork: () => void;
 }
 
-export const EnvironmentalPage: React.FC<EnvironmentalPageProps> = ({ onBackToMoney }) => {
+export const EnvironmentalPage: React.FC<EnvironmentalPageProps> = ({ onBackToMoney, onGoToFieldWork }) => {
   const [isCalcOpen, setIsCalcOpen] = useState(false);
   const pitchCalc = calculateFootballPitchEquivalence();
 
@@ -113,7 +114,7 @@ export const EnvironmentalPage: React.FC<EnvironmentalPageProps> = ({ onBackToMo
             </div>
           </div>
 
-          {/* Dört Kısa Kart */}
+          {/* Kısa bilgi kartları */}
           <div className="env-facts-grid">
             {ENVIRONMENTAL_FACTS.map((fact) => (
               <div key={fact.id} className="env-fact-card" tabIndex={0}>
@@ -142,7 +143,7 @@ export const EnvironmentalPage: React.FC<EnvironmentalPageProps> = ({ onBackToMo
             ))}
           </div>
 
-          {/* CTA: Geri Dön */}
+          {/* CTA: Geri dön veya saha çalışmasına geç */}
           <div className="cta-row">
             <button
               type="button"
@@ -151,7 +152,16 @@ export const EnvironmentalPage: React.FC<EnvironmentalPageProps> = ({ onBackToMo
               id="btn-return-money"
             >
               <ArrowLeft size={18} aria-hidden="true" />
-              <span>← Para karşılıklarına dön</span>
+              <span>Para karşılıklarına dön</span>
+            </button>
+            <button
+              type="button"
+              className="btn-primary-action"
+              onClick={onGoToFieldWork}
+              id="btn-goto-fieldwork"
+            >
+              <span>Biz ne yaptık, gör</span>
+              <ArrowRight size={18} aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Header } from './components/Header.tsx';
+import { Header, PageTab } from './components/Header.tsx';
 import { Hero } from './components/Hero.tsx';
 import { ProjectCard } from './components/ProjectCard.tsx';
 import { PersonalCalculator } from './components/PersonalCalculator.tsx';
 import { EnvironmentalPage } from './components/EnvironmentalPage.tsx';
+import { FieldWorkPage } from './components/FieldWorkPage.tsx';
 import { SourcesAccordion } from './components/SourcesAccordion.tsx';
 import { Footer } from './components/Footer.tsx';
 import { CalculationPeriod, getNationalRevenueForPeriod } from './lib/calculations.ts';
@@ -11,19 +12,19 @@ import { PROJECTS_DATA } from './data/projects.ts';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'para' | 'cevre'>('para');
+  const [activeTab, setActiveTab] = useState<PageTab>('para');
   const [selectedPeriod, setSelectedPeriod] = useState<CalculationPeriod>('1day');
 
   const currentRevenue = getNationalRevenueForPeriod(selectedPeriod);
 
-  const handleTabChange = (tab: 'para' | 'cevre') => {
+  const handleTabChange = (tab: PageTab) => {
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <div className="site-wrapper">
-      {/* Top Header - exactly two links: Para and Çevre */}
+      {/* Top Header: Para, Çevre, Biz ne yaptık */}
       <Header
         activeTab={activeTab}
         onSelectTab={handleTabChange}
@@ -86,12 +87,18 @@ export const App: React.FC = () => {
               </div>
             </section>
           </div>
-        ) : (
+        ) : activeTab === 'cevre' ? (
           /* Page 2: Çevre */
-          <EnvironmentalPage onBackToMoney={() => handleTabChange('para')} />
+          <EnvironmentalPage
+            onBackToMoney={() => handleTabChange('para')}
+            onGoToFieldWork={() => handleTabChange('biz')}
+          />
+        ) : (
+          /* Page 3: Biz ne yaptık */
+          <FieldWorkPage onGoToEnvironment={() => handleTabChange('cevre')} />
         )}
 
-        {/* Veri Kaynakları ve Yöntem Açıklamaları (Her iki sayfada da mevcut) */}
+        {/* Veri Kaynakları ve Yöntem Açıklamaları (Tüm sayfalarda mevcut) */}
         <SourcesAccordion />
       </main>
 

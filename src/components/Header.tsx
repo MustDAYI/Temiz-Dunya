@@ -1,9 +1,11 @@
 import React from 'react';
-import { Coins, Trees } from 'lucide-react';
+import { Coins, HandHeart, Trees } from 'lucide-react';
+
+export type PageTab = 'para' | 'cevre' | 'biz';
 
 interface HeaderProps {
-  activeTab: 'para' | 'cevre';
-  onSelectTab: (tab: 'para' | 'cevre') => void;
+  activeTab: PageTab;
+  onSelectTab: (tab: PageTab) => void;
   isHeroDark?: boolean;
 }
 
@@ -27,7 +29,6 @@ export const Header: React.FC<HeaderProps> = ({
             <span>Dumana Giden Fırsatlar</span>
           </button>
 
-          {/* Sadece iki bağlantı: Para ve Çevre */}
           <nav className="header-nav" aria-label="Ana Menü">
             <button
               type="button"
@@ -48,6 +49,16 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Trees size={16} style={{ marginRight: '6px' }} aria-hidden="true" />
               <span>Çevre</span>
+            </button>
+            <button
+              type="button"
+              id="nav-tab-biz"
+              className={`nav-link-btn ${activeTab === 'biz' ? 'is-active' : ''}`}
+              onClick={() => onSelectTab('biz')}
+              aria-current={activeTab === 'biz' ? 'page' : undefined}
+            >
+              <HandHeart size={16} style={{ marginRight: '6px' }} aria-hidden="true" />
+              <span>Biz ne yaptık</span>
             </button>
           </nav>
         </div>

@@ -260,6 +260,8 @@ export const ENVIRONMENTAL_CONSTANTS = {
   ANNUAL_TOXIC_WASTE_TONS: 766_600, // DSÖ/UNEP tahmini
   WATER_FOOTPRINT_PER_CIGARETTE_LITERS: 3.7, // Litre
   CIGARETTES_PER_PACK: 20,
+  WATER_POTENTIAL_PER_BUTT_LITERS: 1_000, // Green ve ark. (2014), nikotin
+  OLYMPIC_POOL_LITERS: 2_500_000, // 50 × 25 × 2 m
 };
 
 /**
@@ -292,4 +294,15 @@ export function calculatePackWaterFootprint(): number {
     ENVIRONMENTAL_CONSTANTS.CIGARETTES_PER_PACK *
     ENVIRONMENTAL_CONSTANTS.WATER_FOOTPRINT_PER_CIGARETTE_LITERS
   ); // 20 * 3.7 = 74 litre
+}
+
+/**
+ * İzmaritlerin kirletebileceği su miktarını ölçek olarak hesaplar (ölçüm değildir)
+ */
+export function calculateWaterPotential(buttCount: number) {
+  const litres = buttCount * ENVIRONMENTAL_CONSTANTS.WATER_POTENTIAL_PER_BUTT_LITERS;
+  return {
+    litres,
+    olympicPools: litres / ENVIRONMENTAL_CONSTANTS.OLYMPIC_POOL_LITERS,
+  };
 }

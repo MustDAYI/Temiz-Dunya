@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
         </p>
         <p className="footer-sub">
           Bu çalışma hiçbir kamu veya özel kurum ortaklığı ya da onayı içermez.
-          Veriler kamuya açık resmi raporlardan derlenmiş bağımsız bir farkındalık projesidir.
+          Kamuya açık kaynaklardan ve kendi saha çalışmamızdan derlenmiş bağımsız bir farkındalık projesidir.
         </p>
       </div>
     </footer>
