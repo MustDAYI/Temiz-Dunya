@@ -1,5 +1,4 @@
 import React from 'react';
-import { CigarettePack } from './CigarettePack.tsx';
 import { PageTab } from './Header.tsx';
 import { PersonalCalculator } from './PersonalCalculator.tsx';
 import { ProjectCard } from './ProjectCard.tsx';
@@ -47,9 +46,15 @@ export const MoneyPage: React.FC<MoneyPageProps> = ({ selectedPeriod, onPeriodCh
               </button>
             </div>
           </div>
-          <div className="tile tile-sky tile-art span-5">
-            <CigarettePack />
-          </div>
+          <figure className="photo photo-tile photo-bottles span-5">
+            <img
+              src="./assets/saha_siseler.jpg"
+              width={614}
+              height={690}
+              alt="Hasanağa Parkı’nda bir bankın üzerinde izmarit dolu üç şişe, arkada yere dizilmiş diğer şişeler"
+            />
+            <figcaption>Hasanağa Parkı’nda doldurduğumuz şişeler.</figcaption>
+          </figure>
           <div className="tile tile-lime span-8">
             <div className="segmented" role="group" aria-label="Zaman dilimi">
               {PERIODS.map((period) => (
