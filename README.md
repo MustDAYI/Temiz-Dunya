@@ -1,4 +1,4 @@
-# Temiz Dünya / Dumana Giden Fırsatlar
+# Temiz Dünya / İzmarit Kirliliği
 
 > **Gönüllülük Çalışması · Türkiye**  
 > Amaç sigara kullananları suçlamak değil; sigaraya ayrılan paranın fırsat maliyetini ve izmaritin çevresel izini birkaç dakikada anlaşılır kılmaktır.  

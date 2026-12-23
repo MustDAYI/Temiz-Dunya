@@ -8,7 +8,7 @@ import { Footer } from './components/Footer.tsx';
 import { CalculationPeriod } from './lib/calculations.ts';
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<PageTab>('para');
+  const [activeTab, setActiveTab] = useState<PageTab>('cevre');
   const [selectedPeriod, setSelectedPeriod] = useState<CalculationPeriod>('1day');
 
   const handleTabChange = (tab: PageTab) => {
@@ -18,7 +18,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="site-wrapper">
-      {/* Top Header: Para, Çevre, Biz ne yaptık */}
+      {/* Top Header: Çevre, Para, Biz ne yaptık */}
       <Header
         activeTab={activeTab}
         onSelectTab={handleTabChange}
@@ -32,13 +32,11 @@ export const App: React.FC = () => {
             onSelectTab={handleTabChange}
           />
         ) : activeTab === 'cevre' ? (
-          /* Page 2: Çevre */
           <EnvironmentalPage
             onBackToMoney={() => handleTabChange('para')}
             onGoToFieldWork={() => handleTabChange('biz')}
           />
         ) : (
-          /* Page 3: Biz ne yaptık */
           <FieldWorkPage onGoToEnvironment={() => handleTabChange('cevre')} />
         )}
 

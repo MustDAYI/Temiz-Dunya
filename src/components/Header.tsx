@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type PageTab = 'para' | 'cevre' | 'biz';
+export type PageTab = 'cevre' | 'para' | 'biz';
 
 interface HeaderProps {
   activeTab: PageTab;
@@ -18,22 +18,13 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             className="brand-title"
-            onClick={() => onSelectTab('para')}
-            aria-label="Dumana Giden Fırsatlar, ana sayfa"
+            onClick={() => onSelectTab('cevre')}
+            aria-label="İzmarit Kirliliği, ana sayfa"
           >
-            Dumana Giden Fırsatlar
+            İzmarit Kirliliği
           </button>
 
           <nav className="header-nav" aria-label="Ana Menü">
-            <button
-              type="button"
-              id="nav-tab-para"
-              className={`nav-link-btn ${activeTab === 'para' ? 'is-active' : ''}`}
-              onClick={() => onSelectTab('para')}
-              aria-current={activeTab === 'para' ? 'page' : undefined}
-            >
-              <span>Para</span>
-            </button>
             <button
               type="button"
               id="nav-tab-cevre"
@@ -42,6 +33,15 @@ export const Header: React.FC<HeaderProps> = ({
               aria-current={activeTab === 'cevre' ? 'page' : undefined}
             >
               <span>Çevre</span>
+            </button>
+            <button
+              type="button"
+              id="nav-tab-para"
+              className={`nav-link-btn ${activeTab === 'para' ? 'is-active' : ''}`}
+              onClick={() => onSelectTab('para')}
+              aria-current={activeTab === 'para' ? 'page' : undefined}
+            >
+              <span>Para</span>
             </button>
             <button
               type="button"
