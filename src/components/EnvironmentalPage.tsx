@@ -26,12 +26,14 @@ export const EnvironmentalPage: React.FC<EnvironmentalPageProps> = ({ onBackToMo
               Duman dağılınca bitmiyor. İzmarit toprakta, suda ve canlıların yaşadığı yerde yıllarca kalıyor.
             </p>
           </div>
-          <figure className="photo photo-tile span-5">
+          <figure className="photo photo-tile photo-bottles span-5">
             <img
-              src="./assets/turkiye_kul_tablasi_degildir.jpg"
-              alt="Pet şişelere doldurulmuş binlerce izmarit ve “Türkiye Kül Tablası Değildir!” yazılı pankart"
+              src="./assets/saha_siseler.jpg"
+              width={614}
+              height={690}
+              alt="Hasanağa Parkı’nda bir bankın üzerinde izmarit dolu üç şişe, arkada yere dizilmiş diğer şişeler"
             />
-            <figcaption>Türkiye’den bir farkındalık çalışması: “Türkiye Kül Tablası Değildir!”</figcaption>
+            <figcaption>Hasanağa Parkı’nda doldurduğumuz şişeler.</figcaption>
           </figure>
         </div>
       </section>
