@@ -56,7 +56,7 @@ export const SourcesAccordion: React.FC = () => {
                       rel="noopener noreferrer"
                       className="source-item-link"
                     >
-                      <span>Resmi Kaynağı İncele</span>
+                      <span>Kaynağı incele</span>
                       <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   </li>

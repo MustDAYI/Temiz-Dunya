@@ -11,11 +11,13 @@ import {
   parseTurkishNumber,
   calculateFootballPitchEquivalence,
   calculatePackWaterFootprint,
+  calculateWaterPotential,
   KARAPINAR_GES_USD,
   TCMB_USD_TRY_RATE_2026_10_16,
   KARAPINAR_GES_TL,
   formatKarapinarRatioSentence,
 } from '../lib/calculations.ts';
+import { PARK_BUTTS_COLLECTED, REACTIONS, SURVEY } from '../data/fieldwork.ts';
 
 describe('TADAB 2025 Hasılat ve Süre Hesapları', () => {
   it('yıllık hasılat ve gün/hafta/30 gün türetimleri tam hassasiyette ve doğru olmalı', () => {
@@ -176,5 +178,22 @@ describe('Çevre ve Ölçek Hesapları', () => {
 
     // Paket başına su ayak izi: 20 * 3,7 = 74 litre
     expect(calculatePackWaterFootprint()).toBe(74);
+  });
+});
+
+describe('Saha Çalışması ve Anket', () => {
+  it('60.794 izmarit yaklaşık 60,8 milyon litre ve 24 olimpik havuz etmeli', () => {
+    const water = calculateWaterPotential(PARK_BUTTS_COLLECTED);
+    expect(water.litres).toBe(60_794_000);
+    expect(Math.round(water.olympicPools)).toBe(24);
+  });
+
+  it('anket grupları toplamı tutmalı ve her satır %100 olmalı', () => {
+    const [all, ...groups] = REACTIONS;
+    expect(all.count).toBe(SURVEY.participants);
+    expect(groups.reduce((sum, g) => sum + g.count, 0)).toBe(SURVEY.participants);
+    REACTIONS.forEach((row) => {
+      expect(row.percents.reduce((sum, p) => sum + p, 0)).toBe(100);
+    });
   });
 });

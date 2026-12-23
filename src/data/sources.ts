@@ -78,4 +78,20 @@ export const SOURCES_LIST: SourceItem[] = [
     description: 'Tütün üretim zincirinde sigara başına yaklaşık 3,7 litre su ayak izi (paket başına ~74 litre), filtrelerin plastik yapısı ve doğada parçalanmasının ~10 yılı bulabileceği verileri.',
     url: 'https://www.who.int/news-room/questions-and-answers/item/q-a-world-no-tobacco-day-2022',
   },
+  {
+    id: 'green-2014-water',
+    title: 'Littered cigarette butts as a source of nicotine in urban waters',
+    organization: 'Green, Putschew ve Nehls · Journal of Hydrology',
+    date: '2014',
+    description: 'Bir izmaritten çıkan nikotinin 1.000 litre suyu zararsız kabul edilen düzeyin üzerine çıkarabildiğini gösteren çalışma. "Biz ne yaptık" sayfasındaki su hesabının dayanağıdır.',
+    url: 'https://www.sciencedirect.com/science/article/abs/pii/S0022169414004107',
+  },
+  {
+    id: 'green-2019-plants',
+    title: 'Cigarette butts have adverse effects on initial growth of perennial ryegrass and white clover',
+    organization: 'Green ve ark. · Ecotoxicology and Environmental Safety',
+    date: '2019',
+    description: 'İzmarit bulunan toprakta çim ve yoncanın çimlenme başarısının ve sürgün uzunluğunun azaldığını gösteren sera deneyi.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/31327493/',
+  },
 ];
