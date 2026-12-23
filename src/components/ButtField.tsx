@@ -4,7 +4,7 @@ interface ButtFieldProps {
   count: number;
 }
 
-const COLORS = ['#E8A861', '#F1E4CB', '#D98F48', '#FFF8EA'];
+const COLORS = ['#F4A549', '#F7E3C4', '#DE8F3A', '#FFF6E6'];
 
 /**
  * Toplanan her izmarit için bir nokta çizer.

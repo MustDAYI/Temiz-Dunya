@@ -18,8 +18,8 @@ export const SourcesAccordion: React.FC = () => {
             aria-controls="sources-accordion-content"
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <BookOpen size={20} color="var(--water)" aria-hidden="true" />
-              <span>Veri Kaynakları, Yöntem ve Açıklamalar</span>
+              <BookOpen size={20} color="var(--accent)" aria-hidden="true" />
+              <span>Kaynaklar ve yöntem</span>
             </span>
             <ChevronDown
               size={20}
@@ -65,7 +65,7 @@ export const SourcesAccordion: React.FC = () => {
 
               <div className="sources-footer-meta">
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                  <CheckCircle2 size={14} color="var(--water)" aria-hidden="true" />
+                  <CheckCircle2 size={14} color="var(--accent)" aria-hidden="true" />
                   Son kontrol: {LAST_VERIFIED_DATE}
                 </span>
               </div>
