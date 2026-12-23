@@ -162,7 +162,8 @@ export function formatKarapinarRatioSentence(period: CalculationPeriod): Karapin
 }
 
 /**
- * Türkçe ondalık virgülü (örn. "120,50") veya noktayı ("120.50") sayıya ayrıştırır.
+ * Türkçe ondalık virgülü (örn. "120,50"), noktayı ("120.50") veya
+ * binlik ayırıcılı yazımı ("1.250,50") sayıya ayrıştırır.
  * Geçersiz, negatif veya sonsuz girişlerde null döner.
  */
 export function parseTurkishNumber(input: string): number | null {
@@ -170,9 +171,15 @@ export function parseTurkishNumber(input: string): number | null {
   const trimmed = input.trim();
   if (trimmed === '') return null;
 
-  // Boşlukları temizle, virgülü noktaya çevir
-  const sanitized = trimmed.replace(/\s+/g, '').replace(',', '.');
-  const parsed = Number(sanitized);
+  const compact = trimmed.replace(/\s+/g, '');
+
+  // "1.250" ve "1.250,50" yazımında nokta binlik ayırıcıdır
+  const hasThousandsDots = /^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(compact);
+  if (!hasThousandsDots && !/^\d+([.,]\d+)?$/.test(compact)) return null;
+
+  const parsed = Number(
+    (hasThousandsDots ? compact.replace(/\./g, '') : compact).replace(',', '.')
+  );
 
   if (isNaN(parsed) || !isFinite(parsed) || parsed < 0) {
     return null;

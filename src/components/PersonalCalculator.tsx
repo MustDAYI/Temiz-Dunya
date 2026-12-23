@@ -26,17 +26,26 @@ export const PersonalCalculator: React.FC = () => {
   const isPriceValid = parsedPrice !== null && parsedPrice > 0;
 
   // Hesaplamalar
-  const monthlyCalc = isPriceValid
-    ? calculatePersonalSpending(cigarettesPerDay, parsedPrice, 30, 20)
+  const selectedCalc = isPriceValid
+    ? calculatePersonalSpending(cigarettesPerDay, parsedPrice, periodDays, 20)
     : null;
 
-  const annualCalc = isPriceValid
-    ? calculatePersonalSpending(cigarettesPerDay, parsedPrice, 365, 20)
+  // İkinci kart yıllık tutarı gösterir; 1 yıl seçiliyse tekrar olmasın diye 30 güne döner
+  const comparisonDays = periodDays === 365 ? 30 : 365;
+  const comparisonCalc = isPriceValid
+    ? calculatePersonalSpending(cigarettesPerDay, parsedPrice, comparisonDays, 20)
     : null;
 
   // Yıllık izmarit ve su ayak izi (DSÖ 3,7 litre / sigara)
   const annualButts = cigarettesPerDay * 365;
   const annualWaterLiters = Math.round(annualButts * 3.7);
+
+  const periodLabels: Record<number, string> = {
+    1: '1 Günlük',
+    7: '1 Haftalık',
+    30: '30 Günlük',
+    365: '1 Yıllık',
+  };
 
   const presets = [
     { label: 'İçmiyorum (0)', count: 0 },
@@ -131,7 +140,7 @@ export const PersonalCalculator: React.FC = () => {
           {/* Karşılaştırma Süresi */}
           <div className="sim-field-box">
             <label htmlFor={periodSelectId} className="sim-label">
-              Öncelikli Süre
+              Harcama Süresi
             </label>
             <select
               id={periodSelectId}
@@ -145,13 +154,13 @@ export const PersonalCalculator: React.FC = () => {
               <option value={365}>1 Yıl (365 Gün)</option>
             </select>
             <span className="calc-help-text">
-              Hesaplama periyodunu belirleyin
+              İlk karttaki harcama bu süreye göre hesaplanır
             </span>
           </div>
         </div>
 
         {/* Sonuç Kartları */}
-        {isPriceValid && monthlyCalc && annualCalc ? (
+        {isPriceValid && selectedCalc && comparisonCalc ? (
           <div className="sim-results-grid">
             {cigarettesPerDay === 0 ? (
               <div className="sim-zero-banner">
@@ -163,31 +172,31 @@ export const PersonalCalculator: React.FC = () => {
               </div>
             ) : (
               <>
-                {/* 30 Günlük Harcama */}
+                {/* Seçilen süredeki harcama */}
                 <div className="sim-stat-card">
                   <div className="sim-stat-icon-wrap" style={{ background: '#E4F1E8', color: '#0D2D22' }}>
                     <Coins size={20} aria-hidden="true" />
                   </div>
-                  <span className="sim-stat-title">30 Günlük Harcama</span>
+                  <span className="sim-stat-title">{periodLabels[periodDays]} Harcama</span>
                   <span className="sim-stat-value num-tabular">
-                    {new Intl.NumberFormat('tr-TR').format(Math.round(monthlyCalc.totalSpent))} TL
+                    {new Intl.NumberFormat('tr-TR').format(Math.round(selectedCalc.totalSpent))} TL
                   </span>
                   <span className="sim-stat-desc">
-                    Günde {cigarettesPerDay} sigara ile 1 aylık doğrudan nakit tutar.
+                    Günde {cigarettesPerDay} sigara ile seçtiğiniz sürede harcanan tutar.
                   </span>
                 </div>
 
-                {/* 1 Yıllık Harcama */}
+                {/* Karşılaştırma harcaması */}
                 <div className="sim-stat-card">
                   <div className="sim-stat-icon-wrap" style={{ background: '#FEF7EE', color: '#AB7844' }}>
                     <Coins size={20} aria-hidden="true" />
                   </div>
-                  <span className="sim-stat-title">1 Yıllık Harcama</span>
+                  <span className="sim-stat-title">{periodLabels[comparisonDays]} Harcama</span>
                   <span className="sim-stat-value num-tabular">
-                    {new Intl.NumberFormat('tr-TR').format(Math.round(annualCalc.totalSpent))} TL
+                    {new Intl.NumberFormat('tr-TR').format(Math.round(comparisonCalc.totalSpent))} TL
                   </span>
                   <span className="sim-stat-desc">
-                    365 günlük toplam tütün bütçesi fırsat maliyeti.
+                    Aynı tüketimle {comparisonDays} günde harcanan tutar.
                   </span>
                 </div>
 

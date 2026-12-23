@@ -142,6 +142,15 @@ describe('Kişisel Harcama Hesapları', () => {
     expect(parseTurkishNumber('abc')).toBeNull();
     expect(parseTurkishNumber('')).toBeNull();
   });
+
+  it('binlik ayırıcı noktayı ondalık sanmamalı', () => {
+    expect(parseTurkishNumber('1.250')).toBe(1250);
+    expect(parseTurkishNumber('1.250,50')).toBe(1250.5);
+    expect(parseTurkishNumber('12.345.678')).toBe(12_345_678);
+    expect(parseTurkishNumber('0.125')).toBe(0.125);
+    expect(parseTurkishNumber('1.25,5')).toBeNull();
+    expect(parseTurkishNumber('1,250.50')).toBeNull();
+  });
 });
 
 describe('Çevre ve Ölçek Hesapları', () => {
