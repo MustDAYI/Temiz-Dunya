@@ -51,7 +51,7 @@ export const SOURCES_LIST: SourceItem[] = [
     title: 'Sağlık Bakanlığı 2026 Yılı Bütçesi ve Deprem Bölgesi Yatırımları',
     organization: 'T.C. Sağlık Bakanlığı',
     date: 'Kasım 2025',
-    description: 'Deprem bölgesinde yürütülen 109 sağlık tesisi ve 5.123 yatak kapasitesini kapsayan 40,8 milyar TL tutarındaki sağlık yatırımları planı.',
+    description: 'Deprem bölgesinde 40,8 milyar TL yatırımla tamamlandığı açıklanan, toplam 5.123 yataklı 109 sağlık tesisi.',
     url: 'https://www.saglik.gov.tr/TR-114440/saglik-bakanliginin-2026-yili-butcesi-tbmm-plan-ve-butce-komisyonunda-kabul-edildi.html',
   },
   {
